@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELLE 2208 — Exit Ticket | Claim, Evidence, or Analysis?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1F23; --paper:#F7F5EF; --paper-raised:#FFFFFF;
+    --claim:#1F5C56; --claim-tint:#E4EFEC;
+    --evidence:#3A5A8C; --evidence-tint:#E7EDF6;
+    --analysis:#B9762F; --analysis-tint:#F7ECDC;
+    --concl:#6B4C6B; --concl-tint:#F0E7EF;
+    --danger:#A6403A; --danger-tint:#F7E7E5;
+    --line:#DCD6C8; --shadow: 0 10px 30px -12px rgba(27,31,35,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:'Source Sans 3', sans-serif; line-height:1.55; min-height:100vh;}
+  .wrap{max-width:840px;margin:0 auto;padding:28px 20px 80px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; margin:0 0 6px;}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--concl); font-weight:600;}
+  .top-header{border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:22px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px;}
+  .top-header h1{font-size:26px;}
+  .top-header p{margin:2px 0 0; color:#555; font-size:14px;}
+  .badge-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .badge{font-family:'JetBrains Mono',monospace; font-size:11px; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:var(--paper-raised);}
+  #statusbar{position:sticky; top:0; z-index:40; background:rgba(247,245,239,0.94); backdrop-filter: blur(6px); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:10px 20px; margin:0 -20px 22px;}
+  #timer{font-family:'JetBrains Mono',monospace; font-weight:600; font-size:18px; padding:4px 10px; border-radius:8px; background:var(--paper-raised); border:1px solid var(--line);}
+  #timer.low{color:var(--danger); border-color:var(--danger); background:var(--danger-tint); animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  #tabflag{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--danger); display:none; align-items:center; gap:6px;}
+  #tabflag.show{display:flex;}
+  #tabflag .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);}
+  .card{background:var(--paper-raised); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin-bottom:18px; box-shadow:var(--shadow);}
+  .card.concl{border-left:5px solid var(--concl);}
+  .card.claim{border-left:5px solid var(--claim);}
+  .qtag{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; padding:3px 8px; border-radius:6px; margin-bottom:10px; font-weight:600;}
+  .qtag.concl{background:var(--concl-tint); color:var(--concl);}
+  label.field-label{display:block; font-weight:600; font-size:14px; margin:14px 0 6px;}
+  input[type=text], textarea, select{width:100%; font-family:inherit; font-size:15px; padding:10px 12px; border:1.5px solid var(--line); border-radius:8px; background:#FEFEFC; color:var(--ink); transition:border-color .15s;}
+  input[type=text]:focus, textarea:focus, select:focus{outline:none; border-color:var(--claim);}
+  textarea{resize:vertical; min-height:80px;}
+  .quote{background:var(--paper); border-left:3px solid var(--ink); padding:10px 14px; font-style:italic; margin:8px 0 4px; border-radius:0 6px 6px 0; font-size:15px;}
+  .hint{font-size:12.5px; color:#777; margin-top:4px;}
+  .missing{outline:2px solid var(--danger) !important; box-shadow:0 0 0 3px var(--danger-tint);}
+  .checklist label{display:flex; align-items:center; gap:10px; font-size:14.5px; padding:6px 0; font-weight:400;}
+  .checklist input{width:18px; height:18px;}
+  #start-screen .card{max-width:560px; margin:40px auto;}
+  button{font-family:'Source Sans 3',sans-serif; cursor:pointer; border:none; border-radius:9px; font-weight:600; font-size:15px; padding:12px 22px; transition:transform .08s, background .15s;}
+  button:active{transform:scale(0.98);}
+  .btn-primary{background:var(--claim); color:#fff;}
+  .btn-primary:hover{background:#194b46;}
+  .btn-primary:disabled{background:#B9C4C1; cursor:not-allowed;}
+  .btn-ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  #submit-row{display:flex; justify-content:center; margin-top:24px;}
+  #submit-row button{min-width:220px; font-size:16px; letter-spacing:.02em;}
+  #reminder-box{display:none; background:var(--danger-tint); border:1.5px solid var(--danger); color:var(--danger); border-radius:10px; padding:14px 16px; margin-bottom:18px; font-size:14px;}
+  #reminder-box.show{display:block;}
+  #reminder-box strong{display:block; margin-bottom:4px;}
+  .modal-overlay{position:fixed; inset:0; background:rgba(27,31,35,0.55); display:none; align-items:center; justify-content:center; z-index:100; padding:20px;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:var(--paper-raised); border-radius:14px; padding:26px 28px; max-width:420px; width:100%; box-shadow:var(--shadow);}
+  .modal-box h3{margin-bottom:8px;}
+  .modal-actions{display:flex; gap:10px; margin-top:20px;}
+  .modal-actions button{flex:1;}
+  #results-screen{display:none;}
+  .score-hero{text-align:center; padding:34px 20px; background:var(--concl); color:#fff; border-radius:16px; margin-bottom:26px;}
+  .score-hero .num{font-family:'Fraunces',serif; font-size:52px; font-weight:700;}
+  .score-hero .label{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; opacity:.85;}
+  .result-item{border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:14px; background:var(--paper-raised);}
+  .result-item .rhead{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
+  .pts{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; padding:3px 10px; border-radius:999px;}
+  .pts.full{background:#E4F3E6; color:#2A7A3B;}
+  .pts.partial{background:var(--analysis-tint); color:var(--analysis);}
+  .pts.none{background:var(--danger-tint); color:var(--danger);}
+  .your-answer{background:var(--evidence-tint); border-radius:8px; padding:10px 12px; margin:6px 0; font-size:14.5px;}
+  .model-answer{background:var(--claim-tint); border-radius:8px; padding:10px 12px; margin:6px 0; font-size:14.5px;}
+  .small-label{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#666; margin-bottom:3px; display:block;}
+  #integrity-note{font-size:13px; color:#777; margin-top:26px; border-top:1px solid var(--line); padding-top:14px;}
+  footer{text-align:center; font-size:12px; color:#999; margin-top:40px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="start-screen">
+    <div class="top-header" style="border:none; margin-bottom:0; padding-bottom:0;">
+      <div>
+        <div class="eyebrow">ELLE 2208 · Meeting 11 · Exit Ticket</div>
+        <h1>Claim, Evidence, or Analysis?</h1>
+        <p>Foundation of Academic Writing — Jakarta International University</p>
+      </div>
+    </div>
+    <div class="card concl">
+      <h3>Before you begin</h3>
+      <p style="font-size:14.5px; color:#444;">Collected individually at the end of class. You'll have <strong>15 minutes</strong>. Enter your details to begin.</p>
+      <label class="field-label" for="s-name">Full Name</label>
+      <input type="text" id="s-name" placeholder="e.g. Andrias Yulianto">
+      <label class="field-label" for="s-id">Student ID</label>
+      <input type="text" id="s-id" placeholder="e.g. 2023-01-0042">
+      <div id="start-error" style="display:none; color:var(--danger); font-size:13px; margin-top:10px;">Please enter both your name and Student ID to continue.</div>
+      <div style="margin-top:20px;"><button class="btn-primary" id="start-btn" style="width:100%;">Start Task (15:00)</button></div>
+    </div>
+  </div>
+
+  <div id="quiz-screen" style="display:none;">
+    <div id="statusbar">
+      <div id="timer">15:00</div>
+      <div id="tabflag"><span class="dot"></span><span id="tabflag-text">Tab switch detected (1)</span></div>
+    </div>
+    <div class="top-header">
+      <div><div class="eyebrow">Exit Ticket</div><h1 style="font-size:22px;">Claim, Evidence, or Analysis?</h1></div>
+      <div class="badge-row"><span class="badge" id="who-badge">—</span></div>
+    </div>
+
+    <div id="reminder-box"></div>
+
+    <div class="card concl" data-qid="q1">
+      <span class="qtag concl">Question 1 (2 points)</span>
+      <div class="quote">"This suggests that cost, not awareness, is the main barrier to adoption."</div>
+      <label class="field-label">Is this sentence Evidence or Analysis?</label>
+      <select data-role="label">
+        <option value="">— Select —</option>
+        <option value="evidence">Evidence</option>
+        <option value="analysis">Analysis</option>
+      </select>
+      <label class="field-label">How do you know?</label>
+      <textarea data-role="text2" placeholder="Explain your reasoning..."></textarea>
+    </div>
+
+    <div class="card concl" data-qid="q2">
+      <span class="qtag concl">Question 2 (5 points)</span>
+      <label class="field-label">Copy your Analysis sentence from today's draft.</label>
+      <textarea data-role="text1" placeholder="Paste/type your analysis sentence here..."></textarea>
+      <label class="field-label">Underline (type out) the phrase that connects it back to your topic sentence.</label>
+      <input type="text" data-role="text2" placeholder="e.g. this pattern, this suggests, this reveals...">
+      <div class="hint">Example connecting phrases: "This suggests...", "This pattern shows...", "This reveals..." — or a direct reference to your topic sentence's key idea.</div>
+    </div>
+
+    <div class="card concl" data-qid="q3">
+      <span class="qtag concl">Question 3 (2 points) — Self-Check</span>
+      <div class="checklist">
+        <label><input type="checkbox" data-role="chk"> My evidence is specific, not vague.</label>
+        <label><input type="checkbox" data-role="chk"> My analysis explains significance, not just repeats the evidence.</label>
+        <label><input type="checkbox" data-role="chk"> My concluding sentence adds something, not just restates the topic sentence.</label>
+      </div>
+      <div class="hint">Full credit for completing this reflective self-check, regardless of how many boxes are checked.</div>
+    </div>
+
+    <div class="card concl" data-qid="q4">
+      <span class="qtag concl">Question 4 (1 point) — Exit Reflection</span>
+      <label class="field-label">What is harder for you to write: evidence or analysis? Why?</label>
+      <textarea data-role="text1" placeholder="Type your reflection here..."></textarea>
+    </div>
+
+    <div id="submit-row"><button class="btn-primary" id="submit-btn">Submit</button></div>
+  </div>
+
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-box">
+      <h3>Submit your answers?</h3>
+      <p style="font-size:14px; color:#555;">Once submitted, you cannot change your answers. Are you sure you want to submit?</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="confirm-no">No</button>
+        <button class="btn-primary" id="confirm-yes">Yes</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-screen">
+    <div class="top-header"><div><div class="eyebrow">Exit Ticket — Results</div><h1 style="font-size:24px;">Your Report</h1></div></div>
+    <div class="score-hero"><div class="label">Total Score</div><div class="num" id="score-num">0 / 10</div></div>
+    <div id="results-list"></div>
+    <div id="integrity-note"></div>
+  </div>
+
+  <footer>ELLE 2208 · Foundation of Academic Writing · Daniel Sbastian &amp; Andrias Yulianto · Jakarta International University</footer>
+</div>
+
+<script>
+const DURATION_SECONDS = 15 * 60;
+const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyru59JOmpieVFouxhgwiVbAK6JTBM8TIywJqWlyEBR4mRjG2WkSL-Ls1ZMb4g2kBIg/exec";
+const ACTIVITY = "ExitTicket_M11";
+const TOTAL_POINTS = 10;
+
+let studentName = "", studentId = "";
+let timeLeft = DURATION_SECONDS;
+let timerInterval = null;
+let tabSwitchCount = 0;
+let autoSubmitted = false;
+let submitted = false;
+
+function normalize(str){
+  return (str || "").toLowerCase().replace(/['’‘"“”]/g, "'").replace(/[^\w\s']/g, " ").replace(/\s+/g, " ").trim();
+}
+function containsAny(text, keywords){ const t = normalize(text); return keywords.some(k => t.includes(normalize(k))); }
+function wordCount(text){ const t = normalize(text); return t.length ? t.split(" ").length : 0; }
+function fmtTime(s){ const m=Math.floor(s/60).toString().padStart(2,"0"); const sec=(s%60).toString().padStart(2,"0"); return m+":"+sec; }
+
+document.getElementById("start-btn").addEventListener("click", () => {
+  const n = document.getElementById("s-name").value.trim();
+  const id = document.getElementById("s-id").value.trim();
+  if(!n || !id){ document.getElementById("start-error").style.display = "block"; return; }
+  studentName = n; studentId = id;
+  document.getElementById("who-badge").textContent = n + " · " + id;
+  document.getElementById("start-screen").style.display = "none";
+  document.getElementById("quiz-screen").style.display = "block";
+  startTimer();
+});
+
+function startTimer(){
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    const el = document.getElementById("timer");
+    el.textContent = fmtTime(Math.max(timeLeft,0));
+    if(timeLeft <= 30) el.classList.add("low");
+    if(timeLeft <= 0){ clearInterval(timerInterval); autoSubmitted = true; doSubmit(true); }
+  }, 1000);
+}
+
+function flagTabSwitch(){
+  if(submitted) return;
+  tabSwitchCount++;
+  const flag = document.getElementById("tabflag");
+  flag.classList.add("show");
+  document.getElementById("tabflag-text").textContent = "Tab switch / minimize detected (" + tabSwitchCount + ")";
+  if(tabSwitchCount >= 3 && !submitted){ autoSubmitted = true; doSubmit(true, "Auto-submitted after repeated tab switching (policy violation)."); }
+}
+document.addEventListener("visibilitychange", () => { if(document.hidden) flagTabSwitch(); });
+window.addEventListener("blur", () => { if(document.getElementById("quiz-screen").style.display !== "none") flagTabSwitch(); });
+
+// Expanded connector keywords for Q2
+const connectorKeywords = [
+  "this suggests","this indicates","this reveals","this pattern","this demonstrates",
+  "this shows","this means","therefore","thus","consequently","as a result",
+  "hence","accordingly","for this reason","it follows","this implies"
+];
+
+function getAllCards(){ return Array.from(document.querySelectorAll("#quiz-screen [data-qid]")); }
+
+function isAnswered(card){
+  const qid = card.dataset.qid;
+  if(qid === "q1"){
+    const sel = card.querySelector('[data-role="label"]');
+    const t2 = card.querySelector('[data-role="text2"]');
+    return sel.value !== "" && t2.value.trim().length > 0;
+  }
+  if(qid === "q2"){
+    const t1 = card.querySelector('[data-role="text1"]');
+    const t2 = card.querySelector('[data-role="text2"]');
+    return t1.value.trim().length > 0 && t2.value.trim().length > 0;
+  }
+  if(qid === "q3"){ return true; } // self-check: completion not required, always counted
+  if(qid === "q4"){
+    const t1 = card.querySelector('[data-role="text1"]');
+    return t1.value.trim().length > 0;
+  }
+  return true;
+}
+
+function validateAll(){
+  const missing = [];
+  const order = ["q1","q2","q3","q4"];
+  getAllCards().forEach((card) => {
+    card.querySelectorAll('select,input[type=text],textarea').forEach(el => el.classList.remove("missing"));
+    const qNum = order.indexOf(card.dataset.qid) + 1;
+    if(!isAnswered(card)){
+      missing.push(qNum);
+      card.querySelectorAll('select,input[type=text],textarea').forEach(el => el.classList.add("missing"));
+    }
+  });
+  return missing;
+}
+
+document.getElementById("submit-btn").addEventListener("click", () => {
+  const missing = validateAll();
+  const box = document.getElementById("reminder-box");
+  if(missing.length > 0){
+    box.innerHTML = "<strong>Please answer all questions before submitting.</strong>You have not answered Question(s): " + missing.join(", ") + ".";
+    box.classList.add("show");
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+  box.classList.remove("show");
+  document.getElementById("confirm-modal").classList.add("show");
+});
+document.getElementById("confirm-no").addEventListener("click", () => { document.getElementById("confirm-modal").classList.remove("show"); });
+document.getElementById("confirm-yes").addEventListener("click", () => { document.getElementById("confirm-modal").classList.remove("show"); doSubmit(false); });
+
+function collectAnswers(){
+  return {
+    q1: { label: document.querySelector('[data-qid="q1"] [data-role="label"]').value, text2: document.querySelector('[data-qid="q1"] [data-role="text2"]').value.trim() },
+    q2: { text1: document.querySelector('[data-qid="q2"] [data-role="text1"]').value.trim(), text2: document.querySelector('[data-qid="q2"] [data-role="text2"]').value.trim() },
+    q3: { checks: Array.from(document.querySelectorAll('[data-qid="q3"] [data-role="chk"]')).map(c=>c.checked) },
+    q4: { text1: document.querySelector('[data-qid="q4"] [data-role="text1"]').value.trim() }
+  };
+}
+
+function gradeAll(answers){
+  const results = [];
+  let total = 0;
+
+  // Q1
+  const q1correct = answers.q1.label === "analysis";
+  const q1reasonKeywords = ["interpretive language","suggests","conclusion","significance","so what","draws a conclusion","interprets"];
+  const q1hasReason = containsAny(answers.q1.text2, q1reasonKeywords) || wordCount(answers.q1.text2) >= 5;
+  let q1pts = (q1correct ? 1 : 0) + (q1hasReason ? 1 : 0);
+  total += q1pts;
+  results.push({
+    title:"Question 1 — Evidence or Analysis?",
+    your: (answers.q1.label ? answers.q1.label.charAt(0).toUpperCase()+answers.q1.label.slice(1) : "(no answer)") + " — \""+(answers.q1.text2||"")+"\"",
+    model: "Analysis — it uses interpretive language (\"suggests\") and draws a conclusion rather than reporting a fact.",
+    earned: q1pts, possible: 2
+  });
+
+  // Q2
+  const sentence = answers.q2.text1, phrase = answers.q2.text2;
+  const sentPts = wordCount(sentence) >= 6 ? 2 : (sentence ? 1 : 0);
+  // Expanded connector check: phrase matches any keyword OR is contained in the sentence
+  const phraseMatches = phrase && (normalize(sentence).includes(normalize(phrase)) || containsAny(phrase, connectorKeywords));
+  const phrasePts = phraseMatches ? 2 : (phrase ? 1 : 0);
+  const connectionPts = (sentPts > 0 && phrasePts > 0) ? 1 : 0;
+  const q2pts = sentPts + phrasePts + connectionPts;
+  total += q2pts;
+  results.push({
+    title:"Question 2 — Copy Analysis Sentence + Connecting Phrase",
+    your: "Sentence: \""+(sentence||"(none)")+"\" · Connecting phrase: \""+(phrase||"(none)")+"\"",
+    model: "Varies by student. Full credit: analysis sentence copied correctly (2 pts), an appropriate connecting phrase identified (2 pts), and the connection clearly returns to the topic sentence idea (1 pt). This item is flagged for lecturer spot-check since content varies by student.",
+    earned: q2pts, possible: 5, flagged:true
+  });
+
+  // Q3 - always full credit for completion
+  const checkedCount = answers.q3.checks.filter(Boolean).length;
+  total += 2;
+  results.push({
+    title:"Question 3 — Self-Check",
+    your: checkedCount + " of 3 boxes checked",
+    model: "Full credit for completion regardless of checked/unchecked status (reflective self-check).",
+    earned: 2, possible: 2
+  });
+
+  // Q4
+  const q4pts = wordCount(answers.q4.text1) >= 5 ? 1 : 0;
+  total += q4pts;
+  results.push({
+    title:"Question 4 — Exit Reflection",
+    your: answers.q4.text1 || "(no answer)",
+    model: "Full credit for any thoughtful response that identifies a specific challenge (evidence or analysis) with a reason.",
+    earned: q4pts, possible: 1
+  });
+
+  return { results, total };
+}
+
+function doSubmit(auto, forceNote){
+  if(submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+  const missing = validateAll();
+  const answers = collectAnswers();
+  const graded = gradeAll(answers);
+  try{
+    fetch(GAS_ENDPOINT, {
+      method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        activity: ACTIVITY, timestamp: new Date().toISOString(), name: studentName, studentId: studentId,
+        score: graded.total, totalPossible: TOTAL_POINTS, tabSwitchCount: tabSwitchCount,
+        autoSubmitted: !!auto, unanswered: missing.join(","), answers: JSON.stringify(answers)
+      })
+    });
+  }catch(e){}
+  renderResults(graded, auto, forceNote, missing);
+}
+
+function renderResults(graded, auto, forceNote, missing){
+  document.getElementById("quiz-screen").style.display = "none";
+  document.getElementById("results-screen").style.display = "block";
+  document.getElementById("score-num").textContent = graded.total + " / " + TOTAL_POINTS;
+  const list = document.getElementById("results-list");
+  list.innerHTML = "";
+  graded.results.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "result-item";
+    const ptsClass = r.earned === r.possible ? "full" : (r.earned > 0 ? "partial" : "none");
+    div.innerHTML = `
+      <div class="rhead"><strong>${r.title}${r.flagged ? " 🔎" : ""}</strong><span class="pts ${ptsClass}">${r.earned} / ${r.possible}</span></div>
+      <span class="small-label">Your Answer</span><div class="your-answer">${r.your}</div>
+      <span class="small-label">Correct / Model Answer</span><div class="model-answer">${r.model}</div>
+    `;
+    list.appendChild(div);
+  });
+  let note = "Submitted by " + studentName + " (" + studentId + "). Tab switches / minimizes detected: " + tabSwitchCount + ".";
+  if(auto) note += " ⚠ This task was auto-submitted (" + (forceNote || "time expired") + ").";
+  if(missing.length) note += " Note: some items were unanswered at submission.";
+  document.getElementById("integrity-note").textContent = note;
+}
+</script>
+</body>
+</html>
